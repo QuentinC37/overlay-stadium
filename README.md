@@ -32,7 +32,7 @@ https://quentinc37.github.io/overlay-stadium/?channel=TACHAINE
 | `map=lunar` | Fond de map flouté : `lunar` (défaut), `coliseum`, `ceres`, `helios`, `bastion`, `artefact`, `atlantis`, `silva`, `rock`, `cliff`, `neige`, `random`, ou `0` pour le ciel étoilé |
 | `scene=end` | Écran de fin : « Merci d'être venus » et les 5 MVP du live au premier rang |
 | `scene=cam` | Full cam verticale : fond transparent, cadre caméra 9:16 au centre (656,0 · 608×1080), tribune de chaque côté (aucun siège derrière la cam), compteur et événements en haut à droite |
-| `scene=ecran` | Partage d'écran + cam verticale + tribune : écran à 32,90 (1440×810), cam 9:16 à 1504,90 (384×683), tribune en bandeau en bas. Ni compteur ni chat, les alertes restent. Place tes sources OBS exactement à ces positions, sous l'overlay |
+| `scene=ecran` | Partage d'écran + cam verticale + tribune : grand écran à 16,16 (1632×918), cam 9:16 à 1600,16 (304×540) qui mord de 48 px sur le coin haut droit de l'écran, tribune en L (colonne à droite sous la cam + bandeau en bas). Ni compteur ni chat, les alertes restent. Place tes sources OBS exactement à ces positions, sous l'overlay, **la cam au-dessus de l'écran** dans OBS. `ecran=ancien` : ancienne mise en page (écran 1440×810, cam 384×683) |
 | `scene=pause&pause=5` | Scène pause / BRB : compte à rebours (en minutes) puis « On revient ! », la tribune fait une ola de temps en temps |
 | `names=talk` | Pseudos affichés seulement quand le viewer parle |
 | `bulles=3` | Nombre maximum de bulles de chat affichées en même temps |
@@ -62,3 +62,8 @@ https://quentinc37.github.io/overlay-stadium/?channel=TACHAINE
 | `vip_duree=10` | Durée de la place VIP au premier rang, en minutes |
 | `alertes=vaisseau` | Revient à l'ancienne alerte (vaisseau qui tire une banderole) au lieu de la carte d'alerte |
 | `chat=fil` | Remet les messages du chat dans le fil en haut à droite (par défaut, la scène tribune n'y montre que les événements ; une petite bulle signale qui parle) |
+
+## Fluidité dans OBS
+
+- L'overlay ne repeint presque plus rien au repos : projecteurs, fond de map et liserés RGB des sièges sont animés par la carte graphique. Garde « Accélération matérielle des sources navigateur » activée (OBS › Paramètres › Avancé › Sources).
+- Dans la source navigateur, 30 ips suffisent (champ FPS personnalisé), et évite « Actualiser le navigateur quand la scène devient active » : le public est de toute façon gardé 6 h entre les scènes.
