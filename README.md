@@ -24,7 +24,8 @@ https://quentinc37.github.io/overlay-stadium/?channel=TACHAINE
 | `ignore=bot1,bot2` | Pseudos à ignorer (par défaut : les bots courants) |
 | `reset=1` | Vide la tribune mémorisée (le public est gardé 6 h entre les scènes) |
 | `theme=tv` | Style : `tv` (Broadcast, par défaut), `pop`, `neon`, `arcade`, `arena` |
-| `client_id=…` + `#token=…` | Affiche les viewers silencieux via l'API Twitch (URL générée par `connect.html`) |
+| `client_id=…` + `#token=…` | Affiche les viewers silencieux via l'API Twitch (URL générée par `connect.html`), liste relue toutes les 30 s. À mettre dans chaque scène OBS |
+| `anonymes=0` | Avec le jeton, les viewers sans pseudo visible (pas connectés à Twitch, chat fermé, appli en plein écran) ont un siège sans pseudo, pour que la tribune suive le nombre de viewers du live. `anonymes=0` pour ne garder que les pseudos |
 | `avatars=joueur` | Avatars : `joueur` (défaut, armure réaliste), `pilote` (ancien), `ultra`, `carte`, `neon`, `robot`, `civils` |
 | `fx=0` | Coupe la bataille spatiale en fond (style Broadcast) |
 | `entree=pop` | Arrivée sur place au lieu de la marche latérale |
