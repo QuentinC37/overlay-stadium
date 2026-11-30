@@ -71,7 +71,7 @@ body.notitle #head{display:none}
 .fan.out{animation:fade .5s ease-in both}
 @keyframes hop{40%{transform:translateY(-20%)}70%{transform:scaleY(.93)}}
 @keyframes fade{to{opacity:0;transform:translateY(-30%) scale(.6)}}
-.tag{position:absolute;left:50%;bottom:-3%;transform:translateX(-50%);max-width:124%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.tag{position:absolute;z-index:3;left:50%;bottom:-3%;transform:translateX(-50%);max-width:215%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
 .burst{position:absolute;left:50%;bottom:108%;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;max-width:380px;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs);animation:pop 4.2s ease both}
 @keyframes pop{0%{opacity:0;transform:translateX(-50%) scale(.3)}8%{opacity:1;transform:translateX(-50%) scale(1.1)}14%,88%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
 .beam{position:absolute;left:10%;width:80%;bottom:20%;height:900px;pointer-events:none;z-index:4;background:linear-gradient(transparent,var(--c) 70%,#fff);opacity:0;mix-blend-mode:screen;animation:beam 1.1s ease-out both}
@@ -181,17 +181,22 @@ body.calm #space{display:none}
 
 /* 6. FRAG CARDS */
 body{--acc:#3dff8f;--accA:rgba(61,255,143,.18);--accR:61,255,143}
-body.rgb{--acc:hsl(var(--hue) 92% 60%);--accA:hsla(var(--hue),92%,60%,.18)}
+body.rgb,.rgb :is(#head,#alert,#htrain,#predi,#brb,#camcol,#hype,#sfx,#front,.frame){--acc:hsl(var(--hue) 92% 60%);--accA:hsla(var(--hue),92%,60%,.18)}
+/* liseré RGB d'un siège occupé : peint une fois, la teinte tourne via un filtre animé par la carte graphique (aucune repeinte) */
+.rgbl{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:visible;pointer-events:none;will-change:filter;animation:hrot var(--hues,90s) linear infinite}
+@keyframes hrot{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.t-frag .seat.rgbon .chair :is(.ln,.lg){opacity:0!important}
 .seat.owned .chair .ln{stroke:var(--sc)!important}
 .t-frag #bg{background:radial-gradient(ellipse 60% 55% at 18% 0%,rgba(61,255,143,.10),transparent 70%),linear-gradient(#0e0f13,#0a0b0d 60%,#060607)}
 .t-frag .map{filter:blur(5px) brightness(.32) saturate(.5)}
+.map.mapc{width:calc(100% + 80px);height:calc(100% + 80px);will-change:transform}.map.mapc.ok{filter:none}
 .t-frag .fragtint{position:absolute;inset:0;background:linear-gradient(rgba(10,11,13,.55),rgba(10,11,13,.2) calc(var(--st,680px) - 120px),rgba(6,6,7,.9) calc(var(--st,680px) + 380px))}
 .t-frag .fraggrid{stroke:var(--acc);opacity:.07;-webkit-mask-image:linear-gradient(transparent 20%,#000 50%,transparent 75%);mask-image:linear-gradient(transparent 30%,#000 52%,transparent 72%)}
-.t-frag .fraggrid g{stroke:inherit}
-.t-frag .fragglow{position:absolute;left:-10%;right:-10%;top:calc(var(--st,630px) - 220px);height:240px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--accA),transparent 70%);animation:fglow 6s ease-in-out infinite alternate}
+.t-frag .fraggrid g{stroke:inherit}.t-frag.rgb .fraggrid{stroke:#cfd8d3} /* en arc-en-ciel, la grille plein écran ne change plus de couleur (évite de la repeindre en continu) */
+.t-frag .fragglow{will-change:transform,opacity;position:absolute;left:-10%;right:-10%;top:calc(var(--st,630px) - 220px);height:240px;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--accA),transparent 70%);animation:fglow 6s ease-in-out infinite alternate}
 @keyframes fglow{to{opacity:.45;transform:scaleX(1.15)}}
-.t-frag .sheen{position:absolute;inset:0 -40%;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.05) 50%,transparent 56%);animation:sheen 13s linear infinite}
-.t-frag .tw{animation:tw 3s ease-in-out infinite alternate}
+.t-frag .sheen{will-change:transform;position:absolute;inset:0 -40%;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.05) 50%,transparent 56%);animation:sheen 13s linear infinite}
+.t-frag .tw{animation:none} /* perf : les étoiles qui scintillaient (SVG) faisaient repeindre tout le stade à chaque image */
 .t-frag .step{background:linear-gradient(#17191f,#08090b);border-top:1px solid var(--accA)}
 .t-frag .fan.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.t-frag .fan.lurk svg{opacity:.4}
 .t-frag #title{font:800 100px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;letter-spacing:1px;padding:16px 48px 12px 40px;border-left:7px solid var(--acc);background:linear-gradient(90deg,var(--accA),rgba(16,17,21,0) 60%) #101115;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
@@ -207,7 +212,7 @@ body.rgb{--acc:hsl(var(--hue) 92% 60%);--accA:hsla(var(--hue),92%,60%,.18)}
 .t-frag #feed .line.join span{background:var(--acc);color:#000;border-color:var(--acc)}
 .t-frag #feed .line.ola b{background:#f5c242;color:#000;border-left-color:#000}
 .t-frag #feed .line.hint span{background:rgba(18,19,24,.8);color:#9aa0ab;border:1px dashed #3a3e48}
-.t-frag .tag{font:700 1.05em "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.5px;padding:.15em .6em .1em .45em;background:#121318;color:#fff;border:1px solid #2a2d35;border-left:.3em solid var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - .35em),calc(100% - .35em) 100%,0 100%)}
+.t-frag .tag{font:700 1.05em "Barlow Condensed",sans-serif;letter-spacing:.2px;padding:.12em .5em .08em .4em;background:#121318;color:#fff;border:1px solid #2a2d35;border-left:.3em solid var(--c);clip-path:polygon(0 0,100% 0,100% calc(100% - .35em),calc(100% - .35em) 100%,0 100%)}
 .t-frag .burst{font:700 var(--fs) "Barlow Condensed",sans-serif;padding:.3em .8em;background:#121318;color:#fff;border-left:.3em solid var(--acc)}
 .t-frag .ping svg{fill:#121318;stroke:var(--acc)}
 .t-frag .towban{font-family:"Barlow Condensed",sans-serif}
@@ -221,41 +226,44 @@ body.rgb{--acc:hsl(var(--hue) 92% 60%);--accA:hsla(var(--hue),92%,60%,.18)}
 .t-frag #mvp span{background:#121318;border:1px solid #2a2d35}
 
 /* Frag : finitions (projecteurs, sièges, marches LED, vignette) */
-#spots{position:absolute;inset:0;z-index:1;pointer-events:none}#spots .beams,#spots .bloom,#spots .dust{mix-blend-mode:screen}#spots svg{display:block}
+#spots{position:absolute;inset:0;z-index:1;pointer-events:none}#spots svg{display:block;position:absolute;left:0;top:0}
+#spots .beamc{position:absolute;will-change:transform}
+#spots .bloom{position:absolute;width:600px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(244,255,248,.6),rgba(191,255,217,.18) 30%,rgba(191,255,217,0));will-change:opacity}
+#spots .dust{position:absolute;inset:0}#spots .dust i{position:absolute;aspect-ratio:1;border-radius:50%;background:#eafff2;opacity:0;will-change:transform,opacity}
 body.clear #spots{display:none}
-.t-frag #spots .beamg{animation:sway 14s ease-in-out infinite alternate}
+.t-frag #spots .beamc{animation:sway 14s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
 .t-frag #spots .bloom{animation:bloom 5s ease-in-out infinite alternate}
 @keyframes bloom{to{opacity:.7}}
-.t-frag #spots .dust circle{animation:dust 14s linear infinite}
-@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(60px,-160px);opacity:0}}
+.t-frag #spots .dust i{animation:dust 14s linear infinite}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:var(--o)}100%{transform:translate(60px,-160px);opacity:0}}
 .t-frag .step{background:linear-gradient(#1c1e24,#0d0e11 35%,#060708);border-top:none}
 .t-frag .step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);opacity:.32;box-shadow:0 0 14px var(--acc)}
 .t-frag .step::after{content:"";position:absolute;left:0;right:0;top:3px;height:40%;background:linear-gradient(var(--accA),transparent);opacity:.5}
 .seat.owned .chair .lg{stroke:var(--sc)!important}
-.seat:has(.fan) .chair text{opacity:0}
+.seat.occ .chair text{opacity:0}
 .t-frag .fan.lurk svg{opacity:1;filter:grayscale(.85) brightness(.5)}
-.t-frag .fan svg{filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
 .seat.lit .chair{animation:lit 1.6s ease-out}
 @keyframes lit{0%{filter:brightness(2.6)}100%{filter:none}}
 .t-frag #fx{background:radial-gradient(ellipse 80% 75% at 50% 42%,transparent 58%,rgba(0,0,0,.6))}
 body.clear.t-frag #fx{background:none}
 .t-frag #title{position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .t-frag #title .hl{text-shadow:0 0 34px var(--accA)}
-.t-frag #title::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.09) 48%,transparent 56%);background-size:250% 100%;animation:tshine 9s ease-in-out infinite;pointer-events:none}
-@keyframes tshine{0%,60%{background-position:120% 0}100%{background-position:-60% 0}}
+.t-frag #title::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent 10%,rgba(255,255,255,.09) 50%,transparent 90%);transform:translateX(-110%);animation:tshine 9s ease-in-out infinite;pointer-events:none;will-change:transform}
+@keyframes tshine{0%,60%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
 .t-frag #count{box-shadow:inset 0 3px 0 var(--acc)}
 
 .t-frag .seat:not(.occ) .chair .ln{stroke:#7d8494!important}.t-frag .seat:not(.occ) .chair .lg{stroke:#7d8494!important;opacity:.14}
 .t-frag .seat.occ .chair .lg{opacity:.35}
 .av-joueur .fan{bottom:17%}.av-joueur .tag{bottom:-13%}
+.tag.up{bottom:calc(-3% + 1.3em)}.av-joueur .tag.up{bottom:calc(-13% + 1.3em)} /* pseudo voisin trop long : l'étiquette monte d'un cran au lieu d'être coupée */
 /* rendu réaliste : béton des marches, panneaux en métal brossé */
 .t-frag .step{background:linear-gradient(#2a2d33,#1a1c20 10%,#121317 40%,#08090a),repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 2px,transparent 2px 7px)}
 .t-frag .step{background-blend-mode:normal,overlay;box-shadow:inset 0 6px 10px -6px rgba(255,255,255,.12),0 -10px 18px rgba(0,0,0,.45)}
 .t-frag #title,.t-frag #count,.t-frag #feed .line b{background-image:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
 .t-frag #title{background-color:#14161b}
 .t-frag #title{background-image:linear-gradient(90deg,var(--accA),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%,rgba(0,0,0,.3)),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
-.t-frag #head{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.t-frag #title,.t-frag #count{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))} /* ombre sur les panneaux fixes seulement : le fil qui s'anime n'est plus re-filtré */
 .t-frag #count{box-shadow:inset 0 3px 0 var(--acc),inset 0 4px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.6)}
 .t-frag #title .hl{text-shadow:0 0 18px var(--accA),0 0 2px rgba(255,255,255,.3)}
 
@@ -281,7 +289,14 @@ body.mode-cam,body.mode-ecran{background:transparent}
 .mode-cam .frame b{top:auto;bottom:24px;left:auto;right:-3px;transform:none;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
 .mode-cam #fcam{border-top:0;border-bottom:0}
 .mode-ecran #hrow{display:none}
-.mode-ecran #view{-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+.mode-ecran.ecran1 #view{-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+/* tribune en L : visible à droite de l'écran (x ≥ 1648) et sous l'écran (y ≥ 934, soit 378 px dans la vue) */
+.mode-ecran:not(.ecran1) #view{-webkit-mask-image:linear-gradient(90deg,transparent 1648px,#000 1676px),linear-gradient(transparent 378px,#000 400px);mask-image:linear-gradient(90deg,transparent 1648px,#000 1676px),linear-gradient(transparent 378px,#000 400px)}
+.mode-ecran:not(.ecran1) #spots svg{display:none}
+.mode-ecran:not(.ecran1) #fscreen b{display:none}
+.mode-ecran:not(.ecran1) #fscreen{clip-path:polygon(-40px -40px,1578px -40px,1578px 546px,1672px 546px,1672px 958px,-40px 958px)} /* le cadre de l'écran s'arrête sous la cam */
+.mode-ecran:not(.ecran1) #fcam b{top:auto;bottom:16px;left:auto;right:-3px;transform:none;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}
+.mode-ecran:not(.ecran1) #fcam{box-shadow:0 0 0 6px rgba(8,9,11,.85),0 0 24px rgba(var(--accR),.3),0 18px 40px rgba(0,0,0,.6)}
 .frame{display:none;position:absolute;z-index:205;pointer-events:none;box-sizing:border-box;border:3px solid var(--acc,#3dff8f);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 24px rgba(61,255,143,.25),0 18px 40px rgba(0,0,0,.5)}
 .frame b{position:absolute;left:-3px;top:-3px;transform:translateY(-100%);font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:1.5px;text-transform:uppercase;background:var(--acc,#3dff8f);color:#000;padding:7px 14px 5px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .frame em{position:absolute;inset:0;display:none;place-items:center;font:italic 800 34px "Barlow Condensed",sans-serif;text-transform:uppercase;color:rgba(255,255,255,.3);background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 18px,transparent 18px 36px)}
@@ -319,10 +334,10 @@ body:not(.nohud) .frame em{display:grid}
 #hype.on{animation:hype 1.8s ease-out}
 #hype.big{animation:hype 1.2s ease-out 3}
 @keyframes hype{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
-.hyping #spots{animation:spotsFl 1.8s ease-out}
-@keyframes spotsFl{15%{filter:brightness(1.9) saturate(1.4)}}
+.hyping #spots .bloom{animation:spotsFl 1.8s ease-out}
+@keyframes spotsFl{15%{opacity:1;transform:scale(1.25)}}
 .t-frag .hyping .step::before,.hyping .t-frag .step::before{animation:ledWave 1.6s ease-out}
-@keyframes ledWave{20%{filter:brightness(2.4) drop-shadow(0 0 10px var(--acc))}}
+@keyframes ledWave{20%{opacity:1}}
 .t-frag .puff{background:radial-gradient(circle,rgba(var(--accR),.75),rgba(var(--accR),.3) 45%,rgba(var(--accR),0) 70%)}
 .t-frag .puff.big{background:radial-gradient(circle,rgba(var(--accR),.45),rgba(var(--accR),.18) 45%,rgba(var(--accR),0) 70%)}
 .t-frag .flare{box-shadow:0 0 20px 10px var(--acc),0 0 60px 30px rgba(var(--accR),.55)}
@@ -331,6 +346,8 @@ body:not(.nohud) .frame em{display:grid}
 .mode-cam .acard{--ax:328px;--ay:150px;--aw:600px;min-width:0;max-width:600px}
 .mode-cam .acard b{font-size:56px}.mode-cam .acard .ic{width:70px;height:70px}.mode-cam .acard .ic svg{width:42px;height:42px}
 .mode-ecran .acard{--ax:1696px;--ay:790px;--aw:384px;min-width:384px;max-width:384px;padding:16px 24px 20px 20px;gap:14px}
+.mode-ecran:not(.ecran1) .acard{--ax:1776px;--ay:572px;--aw:288px;min-width:288px;max-width:288px;padding:14px 18px 18px 16px;gap:12px}
+.mode-ecran:not(.ecran1) .acard b{font-size:36px}.mode-ecran:not(.ecran1) .acard .ic{width:48px;height:48px}.mode-ecran:not(.ecran1) .acard .ic svg{width:30px;height:30px}.mode-ecran:not(.ecran1) .acard small{font-size:16px;letter-spacing:2px}.mode-ecran:not(.ecran1) .acard em{font-size:18px}
 .mode-ecran .acard b{font-size:42px}.mode-ecran .acard small,.mode-ecran .acard em{white-space:nowrap}.mode-ecran .acard small{font-size:18px;letter-spacing:2.5px}.mode-ecran .acard em{font-size:20px}.mode-ecran .acard .ic{width:56px;height:56px}.mode-ecran .acard .ic svg{width:34px;height:34px}
 
 /* ===== objectifs, défis, hype train, prédictions, pause, récap ===== */
@@ -342,7 +359,7 @@ body:not(.nohud) .frame em{display:grid}
 #htrain b{display:block;font:800 40px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
 #htrain i{display:block;height:10px;margin-top:6px;background:rgba(255,255,255,.08)}#htrain s{display:block;height:100%;width:var(--hp,0%);background:var(--acc);box-shadow:0 0 12px var(--acc);transition:width .8s}
 .htrain #feed{visibility:hidden}
-.mode-cam #htrain{right:64px;top:250px}.mode-ecran #htrain{right:32px;top:790px;width:384px}
+.mode-cam #htrain{right:64px;top:250px}.mode-ecran #htrain{right:32px;top:790px;width:384px}.mode-ecran:not(.ecran1) #htrain{right:16px;top:572px;width:288px}
 .htrain .fan:not(.lurk) svg{animation:bounce .5s ease-in-out infinite alternate}
 .htrain .fan:nth-child(odd) svg{animation-delay:.25s}
 @keyframes bounce{to{transform:translateY(-7%) scale(1.02,1.05)}}
@@ -355,7 +372,7 @@ body:not(.nohud) .frame em{display:grid}
 #predi .po span:first-child{background:linear-gradient(90deg,#2f8cff,#1b5fd0)}#predi .po span:last-child{background:linear-gradient(90deg,#d0309a,#ff3dbb)}
 #predi .po span.win{box-shadow:0 0 0 3px #fff,0 0 24px #fff}#predi .po span.lose{opacity:.35}
 .mode-cam #predi{left:328px;width:600px;top:120px}.mode-ecran #predi{left:752px;top:118px;width:760px}
-.predi .acard{--ay:480px}.mode-cam.predi .acard{--ay:380px}.mode-ecran.predi .acard{--ay:790px}.mode-pause .acard{--ay:560px}.mode-ecran.htrain .acard{--ay:900px}.scene-end #predi,.scene-end #ptint,.scene-end #htrain,.mode-pause #predi,.mode-pause #ptint{display:none!important}
+.predi .acard{--ay:480px}.mode-cam.predi .acard{--ay:380px}.mode-ecran.predi .acard{--ay:790px}.mode-pause .acard{--ay:560px}.mode-ecran.htrain .acard{--ay:900px}.mode-ecran:not(.ecran1).htrain .acard{--ay:690px}.mode-ecran:not(.ecran1).predi .acard{--ay:572px}.scene-end #predi,.scene-end #ptint,.scene-end #htrain,.mode-pause #predi,.mode-pause #ptint{display:none!important}
 #ptint{position:absolute;inset:0;z-index:149;pointer-events:none;display:none}.predi #ptint{display:block}
 #ptint i{position:absolute;top:0;bottom:0;width:50%;mix-blend-mode:screen;animation:lineIn .6s both}
 #ptint i:first-child{left:0;background:linear-gradient(90deg,rgba(47,140,255,.32),rgba(47,140,255,.05))}#ptint i:last-child{right:0;background:linear-gradient(270deg,rgba(255,61,187,.32),rgba(255,61,187,.05))}
@@ -394,7 +411,7 @@ body:not(.nohud) .frame em{display:grid}
 #mvp{display:none;justify-content:center;gap:12px;margin-top:16px}.dispo-coins #mvp{justify-content:flex-start;align-items:center}.dispo-coins #mvp::before{content:'MVP du live';font:800 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:2px;color:var(--acc,#3dff8f);margin-right:6px}.scene-end #mvp{display:flex}
 #mvp span{display:inline-flex;align-items:center;gap:10px;background:#000;border:2px solid #fff;padding:6px 14px 4px;font:700 28px/1 "Barlow Condensed",sans-serif;color:#fff;text-transform:uppercase}
 #mvp b{background:#ffc21a;color:#000;padding:2px 8px}.t-frag #mvp span{background:#14161b;border:0;box-shadow:inset 0 3px 0 var(--acc),0 10px 20px rgba(0,0,0,.4)}.t-frag #mvp b{background:var(--acc)}.t-frag #mvp small{color:var(--acc);opacity:.85}#mvp em{font-style:normal}#mvp small{color:#f26b1d;font-size:.75em}
-.puff{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,60,.75),rgba(242,107,29,.35) 45%,rgba(242,107,29,0) 70%);animation:puff 3.8s ease-out both}
+.puff{will-change:transform,opacity;position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle,rgba(255,140,60,.75),rgba(242,107,29,.35) 45%,rgba(242,107,29,0) 70%);animation:puff 3.8s ease-out both}
 .puff.big{width:130px;height:130px;margin:-65px 0 0 -65px;background:radial-gradient(circle,rgba(255,150,80,.5),rgba(242,107,29,.22) 45%,rgba(242,107,29,0) 70%);animation-duration:4.6s}
 @keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-340px) scale(var(--s));opacity:0}}
 .flare{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 20px 10px #f26b1d,0 0 60px 30px rgba(242,107,29,.6);animation:flk .15s steps(2) infinite,fadeo 3s ease-in forwards}
@@ -483,8 +500,13 @@ if(P.get('hud')==='0'||(channel&&!P.has('hud')))document.body.classList.add('noh
 // les liserés des sièges sont RGB par défaut (sieges=fixe pour les couleurs fixes) ; rgb=1 étend le cycle au fond et à l'accent
 const RGBS=P.get('rgb')==='1'?90:Math.max(0,+P.get('rgb')||0),SEATRGB=P.get('sieges')!=='fixe',HUES=RGBS||90;
 if(RGBS)document.body.classList.add('rgb');
-{const tick=()=>{const h=(Date.now()/1000/HUES*360)%360;document.body.style.setProperty('--hue',h.toFixed(1));
-  if(document.body.classList.contains('rgb')){const f=n=>{const k=(n+h/30)%12,a=.92*Math.min(.6,.4);return Math.round(255*(.6-a*Math.max(-1,Math.min(k-3,9-k,1))))};document.body.style.setProperty('--accR',`${f(0)},${f(8)},${f(4)}`)}};tick();setInterval(tick,200)}
+// perf : avant, la teinte était posée sur <body> 5 fois par seconde : tout l'overlay recalculait ses styles et le stade entier était repeint.
+// Liserés RGB des sièges : animés par la carte graphique (voir .rgbl). Accent RGB : les panneaux suivent la teinte en continu,
+// le décor du stade (marches LED, lueur) toutes les 2 s seulement.
+const RGBFAST=['head','alert','htrain','predi','brb','camcol','hype','sfx','front','fscreen','fcam'].map(id=>document.getElementById(id)).filter(Boolean);
+{let k=0;const tick=()=>{if(!document.body.classList.contains('rgb'))return;const h=(Date.now()/1000/HUES*360)%360;const f=n=>{const k=(n+h/30)%12,a=.92*Math.min(.6,.4);return Math.round(255*(.6-a*Math.max(-1,Math.min(k-3,9-k,1))))},R=`${f(0)},${f(8)},${f(4)}`;
+  for(const e of RGBFAST){e.style.setProperty('--hue',h.toFixed(1));e.style.setProperty('--accR',R)}
+  if(k++%8===0){document.body.style.setProperty('--hue',h.toFixed(1));document.body.style.setProperty('--accR',R)}};tick();setInterval(tick,250)}
 function setTitle(t){const el=document.getElementById('title'),i=t.trim().lastIndexOf(' ');el.textContent=i>0?t.trim().slice(0,i+1):'';const h=document.createElement('span');h.className='hl';h.textContent=i>0?t.trim().slice(i+1):t;el.append(h)}
 if(P.has('title')&&P.get('title')==='0')document.body.classList.add('notitle');else setTitle(P.get('title')||'Le live va commencer');
 {const a=(P.get('accent')||'').toLowerCase(),A={orange:'#f26b1d',vert:'#3dff8f',bleu:'#3aa0ff',violet:'#9b6bff',or:'#f5c242'};const v=A[a]||(/^[0-9a-f]{6}$/.test(a)?'#'+a:'');if(v&&!RGBS){document.body.style.setProperty('--acc',v);const n=parseInt(v.slice(1),16);document.body.style.setProperty('--accA',`rgba(${n>>16},${n>>8&255},${n&255},.18)`)}}
@@ -512,10 +534,15 @@ const PORTRAIT=P.get('camformat')==='portrait'||P.get('cam')==='portrait',CAMP=P
 const BADGES=P.get('badges')==='1'; // badges Twitch (mod/vip/sub) masqués : la personnalisation passera par le site
 // scènes avec caméra : scene=cam (plein écran caméra, tribune en bandeau bas) ; scene=ecran (partage d'écran + caméra + tribune en colonne)
 const MODE=['cam','ecran'].includes(P.get('scene'))?P.get('scene'):'';
-const LAY=MODE==='cam'?{x:0,y:0,w:1920,h:1080}:MODE==='ecran'?{x:0,y:900,w:1920,h:180}:null;
+// scene=ecran : grand écran 1632×918 en haut à gauche, cam verticale plus petite (304×540) qui mord de 48 px sur le coin haut droit de l'écran,
+// tribune en L : colonne à droite sous la cam + bandeau en bas. ecran=ancien garde l'ancienne mise en page (écran 1440×810)
+const ECRAN1=MODE==='ecran'&&P.get('ecran')==='ancien';if(ECRAN1)document.body.classList.add('ecran1');
+const LAY=MODE==='cam'?{x:0,y:0,w:1920,h:1080}:MODE==='ecran'?(ECRAN1?{x:0,y:900,w:1920,h:180}:{x:0,y:556,w:1920,h:524}):null;
 // emplacements OBS (px sur 1920×1080) : à reprendre tels quels pour placer la capture d'écran et la webcam
-const FR=MODE==='ecran'?{fscreen:[32,90,1440,810],fcam:[1504,90,384,683]}:MODE==='cam'?{fcam:[656,0,608,1080]}:{};
+const FR=MODE==='ecran'?(ECRAN1?{fscreen:[32,90,1440,810],fcam:[1504,90,384,683]}:{fscreen:[16,16,1632,918],fcam:[1600,16,304,540]}):MODE==='cam'?{fcam:[656,0,608,1080]}:{};
 const EXC=MODE==="cam"?[FR.fcam[0]-56,FR.fcam[0]+FR.fcam[2]+56]:null; // cam verticale au centre : aucun siège derrière (au dézoom, ceux qui passeraient sous la cam changent de place)
+// zone masquée par l'écran (coordonnées de la vue tribune) : aucun supporter assis derrière, sa tête ne doit pas passer sous l'écran
+const EXR=MODE==='ecran'&&!ECRAN1?[0,0,FR.fscreen[0]+FR.fscreen[2]+6,FR.fscreen[1]+FR.fscreen[3]-LAY.y+6]:null;
 const VW=LAY?LAY.w:CAMP?1280:1920,VH=LAY?LAY.h:1080,OX=LAY?LAY.x:CAMP==='gauche'?640:0,COLFEED=FEED&&CAMP&&!PORTRAIT;
 if(CAMP){document.body.classList.add('cam');if(PORTRAIT)document.body.classList.add('portrait');
  const v=document.getElementById('view'),h=document.getElementById('head');v.style.left=OX+'px';v.style.width=VW+'px';h.style.left=OX+'px';h.style.right=(1920-OX-VW)+'px';
@@ -729,7 +756,7 @@ function robotFan(L){ // mascotte robot : tête-écran, expressions en pixels, a
 /* joueur en armure, rendu réaliste (avatars=joueur) : volumes dégradés, reflets métal, joints d'armure, visière vitrée, lignes néon diffuses */
 let _aid=0;
 function jDefs(){if(document.getElementById('jfx'))return;const d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
- d.innerHTML='<svg id="jfx" width="0" height="0"><filter id="jglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="sBk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30343e"/><stop offset=".55" stop-color="#1c1f26"/><stop offset="1" stop-color="#121419"/></linearGradient><linearGradient id="sPan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454a56"/><stop offset=".5" stop-color="#2a2e37"/><stop offset="1" stop-color="#17191f"/></linearGradient><linearGradient id="sSpec" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="jbeam" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="6"/></filter><filter id="jsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></svg>';document.body.appendChild(d)}
+ d.innerHTML='<svg id="jfx" width="0" height="0"><filter id="jglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="sBk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30343e"/><stop offset=".55" stop-color="#1c1f26"/><stop offset="1" stop-color="#121419"/></linearGradient><linearGradient id="sPan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454a56"/><stop offset=".5" stop-color="#2a2e37"/><stop offset="1" stop-color="#17191f"/></linearGradient><linearGradient id="sSpec" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".16"/><stop offset=".7" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="jbeam" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="6"/></filter><filter id="jsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter><radialGradient id="jshadow"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></svg>';document.body.appendChild(d)}
 function athleteFan(L){jDefs();
  const s=skinOf(L),G=s.g,id='j'+(++_aid);
  // métal : clair (blanc nacré), gris acier, noir carbone
@@ -742,11 +769,12 @@ ${g('d',0,0,1,1,[[0,'#3b404b'],[.5,'#1b1e25'],[1,'#07080a']])}
 ${g('v',0,0,0,1,[[0,'#2a3242'],[.45,'#0b0e14'],[.8,'#05060a'],[1,G,.55]])}
 ${g('r',0,0,1,0,[[0,'#fff',0],[.5,'#fff',.55],[1,'#fff',0]])}
 <radialGradient id="${id}h" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="${M[0]}"/><stop offset=".45" stop-color="${M[1]}"/><stop offset=".85" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[3]}"/></radialGradient></defs>`;
- const neon=(d,w=1.6)=>`<path d="${d}" fill="none" stroke="${G}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#jglow)"/>`;
+ // lueur néon sans filtre SVG (un flou par trait coûtait cher à chaque repeinte) : halo large et transparent + cœur net
+ const neon=(d,w=1.6)=>`<path d="${d}" fill="none" stroke="${G}" stroke-width="${(w*3.4).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/><path d="${d}" fill="none" stroke="${G}" stroke-width="${(w*1.9).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><path d="${d}" fill="none" stroke="${G}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const seam=(d,o=.55)=>`<path d="${d}" fill="none" stroke="#000" stroke-width=".9" opacity="${o}"/>`;
  const hi=(d,o=.5,w=1.2)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" opacity="${o}" stroke-linecap="round"/>`;
  // ombre portée douce sous le buste
- const shadow=`<ellipse cx="50" cy="116" rx="40" ry="6" fill="#000" opacity=".45" filter="url(#jsoft)"/>`;
+ const shadow=`<ellipse cx="50" cy="116" rx="42" ry="7" fill="url(#jshadow)"/>`;
  // combinaison sombre (maille) + torse
  const suit=`<path d="M13 118L16 99Q19 85 34 80H66Q81 85 84 99L87 118Z" fill="url(#${id}d)"/>
 <path d="M20 118L22 102M28 118L29 100M72 118L71 100M80 118L78 102" stroke="#000" stroke-width=".8" opacity=".5"/>`;
@@ -778,27 +806,31 @@ ${neon('M35 42L45 46M65 42L55 46',2)}${neon('M44 55H56',1.1)}${hi('M38 15L29 27'
 ${neon('M32 45Q50 40 68 45',2.2)}${seam('M36 66L44 70M64 66L56 70',.5)}${neon('M38 67L44 70M62 67L56 70',.9)}${hi('M31 21Q40 14 52 14',.75,2)}`];
  const h=L.hair%3;
  const ears=`<path d="M18 37H26V56H18Q16 46.5 18 37Z" fill="url(#${id}s)"/><path d="M74 37H82Q84 46.5 82 56H74Z" fill="url(#${id}s)"/>${neon('M80 41V52',1.1)}${seam('M22 37V56',.4)}`;
- const ant=L.extra===1&&h!==1?`<path d="M75 34L80 11" stroke="url(#${id}s)" stroke-width="2.4" stroke-linecap="round"/><circle cx="80.4" cy="10" r="2.2" fill="${G}" filter="url(#jglow)"/>`:'';
+ const ant=L.extra===1&&h!==1?`<path d="M75 34L80 11" stroke="url(#${id}s)" stroke-width="2.4" stroke-linecap="round"/><circle cx="80.4" cy="10" r="4.2" fill="${G}" opacity=".3"/><circle cx="80.4" cy="10" r="2.2" fill="${G}"/>`:'';
  return `<svg viewBox="0 0 100 118">${defs}${shadow}${suit}${collar}${chest}${pad(0)}${pad(1)}${ant}${ears}${helm[h]}</svg>`}
 /* projecteurs du stade (style Frag) : deux rampes dans les coins hauts de l'écran, faisceaux qui balaient doucement, poussière dans la lumière.
    Calque à l'échelle de l'écran (pas du stade) : identique à tous les niveaux de zoom. */
 function fragLights(){const W=VW,H=VH,R=rng(17);
+ // perf : les faisceaux étaient flous (filtre SVG) ET animés, donc refloutés à chaque image sur tout l'écran.
+ // Ils sont maintenant peints une seule fois (canvas, flou compris) et seulement pivotés par la carte graphique.
  const rig=(cx,cy,rot)=>{let l='';for(let r=0;r<3;r++)for(let c=0;c<6;c++){const x=cx-114+c*38,y=cy-40+r*28;l+=`<rect x="${x}" y="${y}" width="32" height="22" rx="3" fill="#dfffea"/><rect x="${x+5}" y="${y+4}" width="22" height="6" rx="2" fill="#fff"/>`}
-  return `<g transform="rotate(${rot} ${cx} ${cy})"><rect x="${cx-128}" y="${cy-54}" width="256" height="108" rx="6" fill="#0c0d10" stroke="#2b2e37" stroke-width="3"/>${l}<path d="M${cx-128} ${cy+54}H${cx+128}" stroke="var(--acc)" stroke-width="3" opacity=".6"/></g><ellipse class="bloom" cx="${cx}" cy="${cy}" rx="300" ry="190" fill="url(#lampG)"/><g class="bloom" opacity=".55"><circle cx="${cx+(cx<W/2?150:-150)}" cy="${cy+90}" r="14" fill="none" stroke="#eafff2" stroke-width="2" opacity=".35"/><circle cx="${cx+(cx<W/2?230:-230)}" cy="${cy+140}" r="7" fill="#eafff2" opacity=".2"/></g>`};
- const beam=(cx,cy,tx,sp,d)=>`<g class="beamg" style="transform-origin:${cx}px ${cy}px;animation-delay:${d}s"><path d="M${cx-50} ${cy}L${cx+50} ${cy}L${tx+sp} ${H+80}L${tx-sp} ${H+80}Z" fill="url(#beamG)"/></g>`;
+  return `<g transform="rotate(${rot} ${cx} ${cy})"><rect x="${cx-128}" y="${cy-54}" width="256" height="108" rx="6" fill="#0c0d10" stroke="#2b2e37" stroke-width="3"/>${l}<path d="M${cx-128} ${cy+54}H${cx+128}" stroke="var(--acc)" stroke-width="3" opacity=".6"/></g><g opacity=".55"><circle cx="${cx+(cx<W/2?150:-150)}" cy="${cy+90}" r="14" fill="none" stroke="#eafff2" stroke-width="2" opacity=".35"/><circle cx="${cx+(cx<W/2?230:-230)}" cy="${cy+140}" r="7" fill="#eafff2" opacity=".2"/></g>`};
  const L=[[70,10,-24],[W-70,10,24]];
- let beams='';L.forEach(([x,y],i)=>{const d=i?-1:1;beams+=beam(x,y,x+d*W*.30,190,-i*4)+beam(x,y,x+d*W*.62,230,-i*4-6)+beam(x,y,x+d*W*.10,150,-i*4-10)});
- let dust='';for(let i=0;i<55;i++)dust+=`<circle cx="${(R()*W).toFixed(0)}" cy="${(160+R()*820).toFixed(0)}" r="${(.8+R()*1.6).toFixed(1)}" fill="#eafff2" opacity="${(.25+R()*.45).toFixed(2)}" style="animation-delay:${(-R()*16).toFixed(1)}s;animation-duration:${(12+R()*10).toFixed(1)}s"/>`;
- return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>
-<linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4fff8" stop-opacity=".22"/><stop offset=".5" stop-color="#e6fff0" stop-opacity=".07"/><stop offset="1" stop-color="#e6fff0" stop-opacity=".02"/></linearGradient>
-<radialGradient id="lampG"><stop offset="0" stop-color="#f4fff8" stop-opacity=".6"/><stop offset=".3" stop-color="#bfffd9" stop-opacity=".18"/><stop offset="1" stop-color="#bfffd9" stop-opacity="0"/></radialGradient></defs>
-<g class="beams" filter="url(#jbeam)">${beams}</g>${L.map(([x,y,r])=>rig(x,y,r)).join('')}<g class="dust">${dust}</g></svg>`}
+ const beams=[];L.forEach(([x,y],i)=>{const d=i?-1:1;beams.push([x,y,x+d*W*.30,190,-i*4],[x,y,x+d*W*.62,230,-i*4-6],[x,y,x+d*W*.10,150,-i*4-10])});
+ const beamHtml=beams.map(([cx,cy,tx,sp,dl])=>{const x0=Math.floor(Math.min(cx-50,tx-sp)-24),x1=Math.ceil(Math.max(cx+50,tx+sp)+24),y0=cy-24,y1=H+104;
+  return `<canvas class="beamc" data-b="${[cx,cy,tx,sp,x0,y0].join(',')}" width="${Math.ceil((x1-x0)/2)}" height="${Math.ceil((y1-y0)/2)}" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px;transform-origin:${cx-x0}px ${cy-y0}px;animation-delay:${dl}s"></canvas>`}).join('');
+ let dust='';for(let i=0;i<34;i++)dust+=`<i style="left:${(R()*W).toFixed(0)}px;top:${(160+R()*820).toFixed(0)}px;width:${(1.6+R()*3.2).toFixed(1)}px;--o:${(.25+R()*.45).toFixed(2)};animation-delay:${(-R()*16).toFixed(1)}s;animation-duration:${(12+R()*10).toFixed(1)}s"></i>`;
+ return `${beamHtml}${L.map(([cx,cy])=>`<div class="bloom" style="left:${cx-300}px;top:${cy-190}px"></div>`).join('')}<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${L.map(([x,y,r])=>rig(x,y,r)).join('')}</svg><div class="dust">${dust}</div>`}
+function paintBeams(root){root.querySelectorAll('canvas.beamc').forEach(c=>{const [cx,cy,tx,sp,x0,y0]=c.dataset.b.split(',').map(Number),H=VH,k=.5,g=c.getContext('2d');if(!g)return;
+ g.scale(k,k);g.translate(-x0,-y0);try{g.filter='blur(6px)'}catch(e){}
+ const gr=g.createLinearGradient(0,cy,0,H+80);gr.addColorStop(0,'rgba(244,255,248,.22)');gr.addColorStop(.5,'rgba(230,255,240,.07)');gr.addColorStop(1,'rgba(230,255,240,.02)');
+ g.fillStyle=gr;g.beginPath();g.moveTo(cx-50,cy);g.lineTo(cx+50,cy);g.lineTo(tx+sp,H+80);g.lineTo(tx-sp,H+80);g.closePath();g.fill()})}
 /* 6. FRAG — façon cartes à collectionner : panneaux anthracite, coins coupés, accent néon (vert par défaut, accent=orange…) */
 T.frag={name:'Frag cards',seats:[...Array(12).fill('#2b2e37'),'var(--acc)','var(--acc)','#9b6bff','#f5c242','#3aa0ff'],steps:['#000'],fan:T.tv.fan,tag:T.tv.tag,
  bg:()=>{let g='';const H=560,VX=960;for(let i=-24;i<=24;i++)g+=`<path d="M${VX+i*14} ${H-260}L${VX+i*190} ${H+520}"/>`;for(let k=0;k<12;k++){const y=H-260+Math.pow(k/11,1.9)*780;g+=`<path d="M0 ${y.toFixed(0)}H1920"/>`}
   let st='';const R=rng(5);for(let i=0;i<120;i++)st+=`<circle class="${R()<.25?'tw':''}" cx="${(R()*1920).toFixed(0)}" cy="${(R()*520).toFixed(0)}" r="${(.5+R()*1.3).toFixed(1)}" fill="#fff" opacity="${(.2+R()*.6).toFixed(2)}"/>`;
-  return `${MAP?`<div class="map" style="background-image:url(maps/${MAP}.jpg)"></div>`:''}<div class="fragtint"></div><svg class="layer fraggrid" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="1.4">${g}</g></svg><svg class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">${st}</svg><div class="fragglow"></div><div class="sheen"></div><div id="space"></div>`},
- chair:(c,n)=>{const k=`stroke:${SEATRGB?`hsl(calc(var(--hue) + ${(n*9)%360}) 92% 60%)`:c}`;return `<svg class="chair" viewBox="0 0 100 80" preserveAspectRatio="none"><path d="M6 78H96L92 72H10Z" fill="#000" opacity=".45"/><path d="M14 6Q14 3 18 3H80L90 13V54H10V10Q10 6 14 6Z" fill="url(#sBk)"/><path d="M16 9H78L84 15V20H16Z" fill="url(#sSpec)"/><path d="M18 14H76L80 18V46Q50 50 18 46Z" fill="#000" opacity=".16"/><path d="M10 54V12" stroke="#fff" stroke-width="1" opacity=".08"/><path d="M90 13V54" stroke="#000" stroke-width="1.5" opacity=".4"/><path d="M4 55Q50 51 96 55L93 68Q50 71 7 68Z" fill="url(#sPan)"/><path d="M6 56Q50 52.5 94 56" stroke="#fff" stroke-width="1" opacity=".22" fill="none"/><path d="M7 68Q50 71 93 68V73Q50 76 7 73Z" fill="#0b0c0f"/><path class="lg" d="M14 3.5H80L89.5 13" fill="none" style="${k}" stroke-width="12" opacity=".22"/><path class="ln" d="M14 3.5H80L89.5 13" fill="none" style="${k}" stroke-width="4"/><text x="50" y="36" font-size="15" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="800" fill="#fff" opacity=".12">${String(n).padStart(2,'0')}</text></svg>`}};
+  return `${MAP?`<canvas class="map mapc" data-src="maps/${MAP}.jpg" data-f="blur(2.5px) brightness(.32) saturate(.5)"></canvas>`:''}<div class="fragtint"></div><svg class="layer fraggrid" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-width="1.4">${g}</g></svg><svg class="layer" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">${st}</svg><div class="fragglow"></div><div class="sheen"></div><div id="space"></div>`},
+ chair:(c,n)=>{const k=`stroke:${SEATRGB?`#7d8494`:c}`;return `<svg class="chair" viewBox="0 0 100 80" preserveAspectRatio="none"><path d="M6 78H96L92 72H10Z" fill="#000" opacity=".45"/><path d="M14 6Q14 3 18 3H80L90 13V54H10V10Q10 6 14 6Z" fill="url(#sBk)"/><path d="M16 9H78L84 15V20H16Z" fill="url(#sSpec)"/><path d="M18 14H76L80 18V46Q50 50 18 46Z" fill="#000" opacity=".16"/><path d="M10 54V12" stroke="#fff" stroke-width="1" opacity=".08"/><path d="M90 13V54" stroke="#000" stroke-width="1.5" opacity=".4"/><path d="M4 55Q50 51 96 55L93 68Q50 71 7 68Z" fill="url(#sPan)"/><path d="M6 56Q50 52.5 94 56" stroke="#fff" stroke-width="1" opacity=".22" fill="none"/><path d="M7 68Q50 71 93 68V73Q50 76 7 73Z" fill="#0b0c0f"/><path class="lg" d="M14 3.5H80L89.5 13" fill="none" style="${k}" stroke-width="12" opacity=".22"/><path class="ln" d="M14 3.5H80L89.5 13" fill="none" style="${k}" stroke-width="4"/><text x="50" y="36" font-size="15" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="800" fill="#fff" opacity=".12">${String(n).padStart(2,'0')}</text></svg>`}};
 
 
 /* ---------- bataille spatiale en fond (style Broadcast) ---------- */
@@ -845,8 +877,8 @@ geo.forEach((g,r)=>{const gap=g.w*.06,pitch=g.w+gap,n=Math.floor((WW+pitch*.5)/p
 /* ---------- caméra : zoom serré au début, dézoome par paliers quand la partie visible se remplit ---------- */
 const world=document.getElementById('world'),sfx=document.getElementById('sfx');
 const FULL=Math.max(VW/WW,VH/WH),ZOOM=P.get('zoom')!=='0',FILL=+(P.get('remplissage')||75)/100;
-function camAt(S){const vw=VW/S,vh=VH/S,x0=Math.min(Math.max(WW/2-vw/2,0),WW-vw),y0=Math.max(Math.min(STAND_TOP-vh*.5,STAND_TOP-RES/S,WH-vh),-400);
- const vis=seats.filter(t=>t.x>=x0+2&&t.x+t.g.w<=x0+vw-2&&!(EXC&&(t.x+t.g.w-x0)*S>EXC[0]&&(t.x-x0)*S<EXC[1])&&t.g.b-t.g.h>=y0+RES/S&&t.g.b+t.g.h*.2<=y0+vh);return{S,x0,y0,vw,vh,vis}}
+function camAt(S){const vw=VW/S,vh=VH/S,x0=Math.min(Math.max(WW/2-vw/2,0),WW-vw),y0=EXR?Math.max(Math.min(STAND_TOP-RES/S,WH-vh),-400):Math.max(Math.min(STAND_TOP-vh*.5,STAND_TOP-RES/S,WH-vh),-400);
+ const vis=seats.filter(t=>t.x>=x0+2&&t.x+t.g.w<=x0+vw-2&&!(EXC&&(t.x+t.g.w-x0)*S>EXC[0]&&(t.x-x0)*S<EXC[1])&&!(EXR&&(t.x-x0)*S<EXR[2]&&(t.g.b-t.g.h*1.55-y0)*S<EXR[3])&&t.g.b-t.g.h>=y0+RES/S&&t.g.b+t.g.h*.2<=y0+vh);return{S,x0,y0,vw,vh,vis}}
 const LEVELS=[],LVT=[]; // LVT : nombre exact de places ouvertes à chaque palier
 function camLv(i){const c=camAt(LEVELS[i]),t=LVT[i];if(t&&c.vis.length>t){const cx=c.x0+c.vw/2;c.vis=c.vis.slice().sort((a,b)=>(a.row-b.row)||Math.abs(a.x+a.g.w/2-cx)-Math.abs(b.x+b.g.w/2-cx)).slice(0,t)}return c}
 {const MAXS=Math.max(20,+P.get('max')||100); // plafond de places à l'écran (100 par défaut) ; au-delà, le moins actif cède sa place
@@ -859,8 +891,8 @@ function camLv(i){const c=camAt(LEVELS[i]),t=LVT[i];if(t&&c.vis.length>t){const 
 let lvl=0,cam=null;
 function setLevel(i,instant){lvl=Math.max(0,Math.min(i,LEVELS.length-1));if(!ZOOM)lvl=LEVELS.length-1;cam=camLv(lvl);cam.set=new Set(cam.vis);
  if(instant)world.style.transition='none';world.style.transform=`scale(${cam.S}) translate(${-cam.x0}px,${-cam.y0}px)`;world.style.setProperty('--inv',(1/cam.S).toFixed(4));
- if(instant){void world.offsetWidth;world.style.transition=''}tiny();
- if(EXC&&!instant)for(const f of [...crowd.values()])if(f.seat&&!cam.set.has(f.seat)){const t=freeSeat(f.lurk);if(t)moveTo(f,t)}}
+ if(instant){void world.offsetWidth;world.style.transition=''}tiny();fitLater();
+ if((EXC||EXR)&&!instant)for(const f of [...crowd.values()])if(f.seat&&!cam.set.has(f.seat)){const t=freeSeat(f.lurk);if(t)moveTo(f,t)}}
 function tiny(){const rs=document.getElementById('rows').children;geo.forEach((g,r)=>rs[r]&&rs[r].classList.toggle('tiny',g.w*cam.S<50))}
 function fillCheck(){if(lvl>=LEVELS.length-1)return void updateCount();const used=cam.vis.filter(t=>t.user).length;if(used>=Math.ceil(cam.vis.length*FILL))setLevel(lvl+1);updateCount()}
 function levelFor(n){let i=0;while(i<LEVELS.length-1&&n>=Math.ceil(camLv(i).vis.length*FILL))i++;return i}
@@ -873,17 +905,20 @@ const NAMES=P.get('names')==='talk'?'talk':'always';if(NAMES==='talk')document.b
 let SCENE=P.get('scene')==='end'?'end':'start';
 const MAPS=['lunar','coliseum','ceres','helios','bastion','artefact','atlantis','silva','rock','cliff','neige'];
 const MAP=(m=>m==='random'?MAPS[Math.floor(Math.random()*MAPS.length)]:MAPS.includes(m)?m:m==='0'?'':'lunar')(P.get('map')||'lunar');
+// fond de map : flouté une seule fois dans un canvas (demi-résolution), au lieu d'un filtre flou recalculé pendant le zoom lent
+function paintMap(root){const c=root.querySelector('canvas.mapc');if(!c)return;const im=new Image();im.onload=()=>{const W=Math.round(c.offsetWidth/2)||1200,H=Math.round(c.offsetHeight/2)||900;c.width=W;c.height=H;const g=c.getContext('2d');if(!g)return;
+ const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;if('filter' in g){g.filter=c.dataset.f;c.classList.add('ok')}g.drawImage(im,(W-w)/2,(H-h)/2,w,h)};im.src=c.dataset.src}
 function render(key){
  th=T[key];document.body.className=document.body.className.replace(/\bt-\w+/g,'').trim()+' t-'+key;
- bgEl.innerHTML=th.bg();
+ bgEl.innerHTML=th.bg();paintMap(bgEl);
  bgEl.style.setProperty('--st',(STAND_TOP+400)+'px'); // haut de la tribune dans le fond : la lueur et le voile suivent l'écart des rangées
- document.getElementById('spots').innerHTML=key==='frag'&&P.get('fx')!=='0'?fragLights():'';
+ {const sp=document.getElementById('spots');sp.innerHTML=key==='frag'&&P.get('fx')!=='0'?fragLights():'';paintBeams(sp)}
  const R=rng(99);rowsEl.innerHTML='';
  geo.forEach((g,r)=>{const row=document.createElement('div');row.className='row';row.style.zIndex=10+r;row.style.top=(g.b-g.h)+'px';row.style.height=(g.h*2)+'px';
   row.innerHTML=`<div class="step" style="top:${g.h*.86}px;height:${g.w*ROWGAP+g.h*.25}px;--c:${th.steps[r%th.steps.length]}"></div>`+
    seats.map((s,i)=>s.row!==r?'':`<div class="seat" data-i="${i}" style="left:${s.x}px;top:0;width:${g.w}px;height:${g.h}px">${th.chair(th.seats[Math.floor(R()*th.seats.length)],s.num)}</div>`).join('');
   rowsEl.appendChild(row)});
- rowsEl.querySelectorAll('.seat').forEach(el=>seats[+el.dataset.i].el=el);
+ rowsEl.querySelectorAll('.seat').forEach(el=>seats[+el.dataset.i].el=el);rowsEl.style.setProperty('--hues',HUES+'s');
  for(const [login,f] of crowd)place(login,f,true);
  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
  if(cam)tiny();
@@ -896,7 +931,7 @@ function walk(fan,seat){ // entre par le côté le plus proche et longe la rang�
  const a1=fan.animate([{transform:`translate(${dx}px,${up}px)`},{transform:`translate(0,${up}px)`}],{duration:dur,easing:'cubic-bezier(.25,.1,.35,1)',fill:'both'});
  a1.onfinish=()=>{fan.classList.remove('walking');
   const a2=fan.animate([{transform:`translate(0,${up}px)`},{transform:'translate(0,4%) scale(1.06,.9)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out',fill:'both'});
-  a2.onfinish=()=>{a1.cancel();a2.cancel();if(seat.user)seat.el.style.zIndex=2}};
+  a2.onfinish=()=>{a1.cancel();a2.cancel();if(seat.user)seat.el.style.zIndex=''}};
  return dur+380}
 function walkOut(fan,seat){ // se lève et repart par le côté le plus proche
  const dx=edgeDx(seat),dur=Math.min(3200,Math.max(900,Math.abs(dx)/650*1000)),up=-seat.g.h*.12;
@@ -918,12 +953,21 @@ function deco(f){const fan=f.seat.el.querySelector('.fan:not(.leaving)');if(!fan
 function place(login,f,quiet){const seat=f.seat,fan=document.createElement('div');
  const w=!quiet&&WALK;
  fan.className='fan'+(quiet||w?'':' in')+(f.lurk?' lurk':'');fan.innerHTML=th.fan(f.look);
- const tag=document.createElement('div');tag.className='tag';tag.textContent=f.name;tag.style.fontSize=`max(${(seat.g.w*.17).toFixed(1)}px, calc(14px * var(--inv)))`;tag.style.setProperty('--c',f.color||th.tag(f.look));
- fan.appendChild(tag);seat.el.appendChild(fan);seat.el.style.zIndex=2;f.el=fan;deco(f);
+ const tag=document.createElement('div');tag.className='tag';tag.textContent=f.name;tag.style.fontSize=`calc(max(${(seat.g.w*.18).toFixed(1)}px, calc(15px * var(--inv))) * var(--fit,1))`;fitLater();tag.style.setProperty('--c',f.color||th.tag(f.look));
+ fan.appendChild(tag);seat.el.appendChild(fan);seat.el.style.zIndex='';f.el=fan;deco(f);
  // couleur de siège choisie par le viewer (futur site : customLooks[login].seat) ; en démo, un supporter sur trois en a une
  const sc=f.look.seat||(demo&&hash(login)%3===0?SEATPAL[hash(login+'s')%SEATPAL.length]:'');seat.el.classList.toggle('owned',!!sc);if(sc)seat.el.style.setProperty('--sc',sc);
  if(w){const d=walk(fan,seat);litSeat(seat,d-200);return d}
  if(!quiet){setTimeout(()=>fan.classList.remove('in'),1100);litSeat(seat,350)}return 500}
+// pseudos lisibles : une étiquette peut déborder jusqu'à ~2 sièges ; si elle chevauche celle du voisin, elle monte d'un cran (deux lignes en quinconce).
+// un pseudo très long est d'abord resserré (jusqu'à 78 %), puis coupé seulement en dernier recours
+var fitT=0;function fitLater(){if(!fitT)fitT=requestAnimationFrame(fitTags)}
+function fitTags(){fitT=0;if(!seats[0]||!seats[0].el)return;const L=[...rowsEl.querySelectorAll('.fan:not(.leaving) .tag')];
+ L.forEach(t=>{t.style.removeProperty('--fit');t.classList.remove('up')});
+ const m=L.map(t=>{const fan=t.parentNode,seat=seats[+fan.parentNode.dataset.i],M=fan.offsetWidth*2.05,w=t.scrollWidth,f=Math.min(1,Math.max(.78,M/w*.98));return {t,f,row:seat.row,cx:seat.x+seat.g.w/2,w:Math.min(w*f,M)}});
+ const rows={};for(const o of m)(rows[o.row]=rows[o.row]||[]).push(o);
+ for(const r in rows){const E=[-1e9,-1e9];rows[r].sort((a,b)=>a.cx-b.cx).forEach(o=>{const l=o.cx-o.w/2,k=l>=E[0]?0:l>=E[1]?1:(E[0]<=E[1]?0:1);E[k]=o.cx+o.w/2+3;o.up=k===1})}
+ for(const o of m){if(o.f<1)o.t.style.setProperty('--fit',o.f.toFixed(3));if(o.up)o.t.classList.add('up')}}
 function litSeat(seat,d){setTimeout(()=>{const e=seat.el;if(!e)return;e.classList.remove('lit');void e.offsetWidth;e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),1700)},d)} // le siège s'illumine quand le supporter s'assoit
 
 /* ---------- compteur ---------- */
@@ -987,10 +1031,10 @@ function nextEv(){const e=evQ.shift();if(!e){evOn=false;evEl.className='';countE
  evEl.innerHTML='';const k=document.createElement('b');k.textContent=e.kind;const t=document.createElement('span');t.textContent=e.text;evEl.append(k,t);
  evEl.className='on '+(e.cls||'');countEl.style.visibility='hidden';setTimeout(()=>{evEl.className='off '+(e.cls||'');setTimeout(nextEv,400)},4800)}
 const seatXY=s=>({x:s.x+s.g.w/2,y:s.g.b-s.g.h});
-function smoke(seat,n=10){const {x,y}=seatXY(seat);for(let i=0;i<n;i++){const p=document.createElement('div');p.className='puff';p.style.left=(x+(Math.random()*80-40))+'px';p.style.top=(y+seat.g.h*.6)+'px';
+function smoke(seat,n=7){const {x,y}=seatXY(seat);for(let i=0;i<n;i++){const p=document.createElement('div');p.className='puff';p.style.left=(x+(Math.random()*80-40))+'px';p.style.top=(y+seat.g.h*.6)+'px';
  p.style.setProperty('--dx',(Math.random()*160-80).toFixed(0)+'px');p.style.setProperty('--s',(1+Math.random()*1.6).toFixed(2));p.style.animationDelay=(i*90)+'ms';front.appendChild(p);setTimeout(()=>p.remove(),4200+i*90)}
  const fl=document.createElement('div');fl.className='flare';fl.style.left=x+'px';fl.style.top=(y+seat.g.h*.3)+'px';front.appendChild(fl);setTimeout(()=>fl.remove(),3200)}
-function standSmoke(){const front=sfx;for(let i=0;i<16;i++){const p=document.createElement('div');p.className='puff big';p.style.left=(i*128+Math.random()*60)+'px';p.style.top=(900+Math.random()*120)+'px';
+function standSmoke(){const front=sfx;for(let i=0;i<11;i++){const p=document.createElement('div');p.className='puff big';p.style.left=(i*176+Math.random()*80)+'px';p.style.top=(900+Math.random()*120)+'px';
  p.style.setProperty('--dx',(Math.random()*200-100).toFixed(0)+'px');p.style.setProperty('--s',(2+Math.random()*2).toFixed(2));p.style.animationDelay=(Math.random()*600)+'ms';front.appendChild(p);setTimeout(()=>p.remove(),5200)}}
 function fireworks(seat){const {x,y}=seatXY(seat);for(let i=0;i<3;i++)setTimeout(()=>{const b=document.createElement('div');b.className='boom';b.style.left=(x+Math.random()*120-60)+'px';b.style.top=(y-60-Math.random()*90)+'px';
  let h='<div class="fla"></div><div class="ring"></div>';for(let j=0;j<12;j++)h+=`<div class="deb" style="--a:${j*30}deg;--d:${60+Math.random()*50}px;background:${['#f26b1d','#fff','#ffc21a'][j%3]}"></div>`;b.innerHTML=h;front.appendChild(b);setTimeout(()=>b.remove(),1100)},i*350)}
@@ -1038,7 +1082,7 @@ function freeSeat(lurk,prefer){let empty=cam.vis.filter(s=>!s.user);
   let best=null,bs=1e9;for(let i=0;i<5;i++){const c=empty[Math.floor(Math.random()*empty.length)],n=crowdNear(c);if(n<bs){bs=n;best=c}}return best}
  let old=null;for(const [k,v] of crowd)if(!v.medal&&(!old||(v.lurk&&!old[1].lurk)||(v.lurk===old[1].lurk&&v.last<old[1].last)))old=[k,v];
  if(!old||(lurk&&!old[1].lurk))return null;const s=old[1].seat;leave(old[0]);return s}
-function leave(login){const f=crowd.get(login);if(!f)return;crowd.delete(login);Q.splice(0,Q.length,...Q.filter(q=>q.f!==f));
+function leave(login){const f=crowd.get(login);if(!f)return;setTimeout(fitLater,600);crowd.delete(login);Q.splice(0,Q.length,...Q.filter(q=>q.f!==f));
  const el=f.seat.el.querySelector('.fan:not(.leaving)');f.seat.user=null;f.seat.el.classList.remove('owned');
  if(el){if(WALK)walkOut(el,f.seat);else{el.className='fan out';setTimeout(()=>el.remove(),500)}}else f.seat.el.style.zIndex='';
  updateCount();crownCheck();save()}
@@ -1107,7 +1151,7 @@ function kindOf(title,text){const t=norm(title||''),x=norm(text||'');
 function reward(kind,login,name,text){login=(login||'').toLowerCase();
  if(kind==='couleur'){const v=accOf(text);if(!v||v===ACCV)return;ST.defis++;stSave();try{localStorage.setItem(KEYC,JSON.stringify({v,t:Date.now(),by:name}))}catch(e){}applyDefi(v,name);return}
  if(kind==='ola'){ST.olas++;stSave();const lab=text&&norm(text)!=='ola'?text.slice(0,40):'';alertShip('Ola',name,'ola',()=>{wave(lab);hypeOn(false)},{kind:'Ola lancée',name,sub:lab?['« ',[lab],' »']:['Toute la tribune ',['se lève']]});return}
- if(kind==='fumi'){alertShip('Fumigènes',name,'fumi',()=>{standSmoke2();cam.vis.filter(t=>t.user).sort(()=>Math.random()-.5).slice(0,8).forEach((t,i)=>setTimeout(()=>smoke(t,8),i*160));hypeOn(true)},{kind:'Fumigènes',name,sub:['Craque les ',['fumigènes'],' !']});return}
+ if(kind==='fumi'){alertShip('Fumigènes',name,'fumi',()=>{standSmoke2();cam.vis.filter(t=>t.user).sort(()=>Math.random()-.5).slice(0,6).forEach((t,i)=>setTimeout(()=>smoke(t,6),i*200));hypeOn(true)},{kind:'Fumigènes',name,sub:['Craque les ',['fumigènes'],' !']});return}
  if(kind==='vip'){alertShip('VIP',name,'vip',()=>makeVip(login,name),{kind:'Place VIP',name,sub:['Premier rang pendant ',[Math.round(VIPT/60000)+' min']]})}}
 function frontSeats(){const fr=Math.max(...cam.vis.map(s=>s.row)),cx=cam.x0+cam.vw/2;return cam.vis.filter(s=>s.row===fr).sort((a,b)=>Math.abs(a.x+a.g.w/2-cx)-Math.abs(b.x+b.g.w/2-cx))}
 function makeVip(login,name){if(!crowd.get(login))arrive(login,name,{});setTimeout(()=>{const f=crowd.get(login);if(!f)return;
@@ -1250,16 +1294,19 @@ const start=P.get('theme')||location.hash.replace(/^#/,'');
 {const av=P.get('avatars')||'joueur',A={joueur:athleteFan,ultra:ultraFan,carte:carteFan,neon:neonFan,robot:robotFan}[av];if(A){T.frag.fan=A;document.body.classList.add('av-'+av);if(P.has('avatars'))T.tv.fan=A}}
 jDefs();
 // siège occupé = liseré RGB (ou couleur choisie) ; siège vide = néon gris
-new MutationObserver(ms=>{const S=new Set();for(const m of ms){const e=m.target.closest&&m.target.closest('.seat');if(e)S.add(e)}S.forEach(e=>e.classList.toggle('occ',!!e.querySelector('.fan:not(.leaving)')))}).observe(rowsEl,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(ms=>{const S=new Set();for(const m of ms){const e=m.target.closest&&m.target.closest('.seat');if(e)S.add(e)}S.forEach(e=>{const on=!!e.querySelector('.fan:not(.leaving)');e.classList.toggle('occ',on);
+ const want=on&&SEATRGB&&th===T.frag&&!e.classList.contains('owned');let o=e.querySelector(':scope>.rgbl');
+ if(want&&!o){const n=seats[+e.dataset.i].num,c=`hsl(${(n*9)%360} 92% 60%)`;e.querySelector('.chair').insertAdjacentHTML('afterend',`<svg class="rgbl" viewBox="0 0 100 80" preserveAspectRatio="none" style="animation-delay:-${((Date.now()/1000)%HUES).toFixed(2)}s"><path d="M14 3.5H80L89.5 13" fill="none" stroke="${c}" stroke-width="12" opacity=".35"/><path d="M14 3.5H80L89.5 13" fill="none" stroke="${c}" stroke-width="4"/></svg>`)}
+ else if(!want&&o)o.remove();e.classList.toggle('rgbon',want)})}).observe(rowsEl,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 render(T[start]?start:'frag');
 let restored=0;
 try{if(P.get('reset')==='1')localStorage.removeItem(KEY);const d=JSON.parse(localStorage.getItem(KEY)||'null');
- if(d&&Date.now()-d.t<6*3600e3&&!demo){restored=d.u.length;setLevel(levelFor(restored),true);d.u.forEach(([l,nm,lk,ct,bg,col],i)=>setTimeout(()=>arrive(l,nm,{lurk:lk,quiet:true,count:ct||0,badges:bg||{},color:col||''}),i*30))}}catch(e){}
+ if(d&&Date.now()-d.t<6*3600e3&&!demo){restored=d.u.length;setLevel(levelFor(restored),true);d.u.forEach(([l,nm,lk,ct,bg,col],i)=>setTimeout(()=>arrive(l,nm,{lurk:lk,quiet:true,count:ct||0,badges:bg||{},color:col||''}),Math.floor(i/25)*16))}}catch(e){}
 if(channel)connect();
 if(channel&&token&&CLIENT_ID){pollChatters();followEvents()}
 if(demo){for(let i=0;i<8;i++){const f=fake();arrive(f,f,{lurk:i%4===3,quiet:true,badges:i%4===3?{}:fakeBadges(),count:i%4===3?0:Math.floor(Math.random()*9)})}crownCheck();
  setAuto(SCENE!=='end');st.textContent=channel?'Démo + #'+channel:'Mode démo'}else setAuto(false);
-if(SCENE==='end')setTimeout(endScene,demo?300:Math.min(4000,restored*30+800));
+if(SCENE==='end')setTimeout(endScene,demo?300:Math.min(4000,restored+800));
 }
 </script>
 </body>
